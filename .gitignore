@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.egg-info/
+
+# Hugging Face / torch caches should not be committed
+.cache/
+hf_cache/
+
+# Local ad-hoc run outputs are fine to keep, but don't commit huge dumps
+outputs/*.log

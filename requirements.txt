@@ -1,0 +1,17 @@
+# Orchestration
+langgraph>=0.2,<0.3
+pydantic>=2,<3
+
+# Local Hugging Face models (backend="hf")
+torch>=2.2
+transformers>=4.42
+sentence-transformers>=3.0
+
+# Stub backend used for tests / offline sandbox demo only (backend="stub")
+scikit-learn>=1.4
+numpy>=1.26
+
+# dev / diagram
+pytest>=8.0
+matplotlib>=3.8
+networkx>=3.2
