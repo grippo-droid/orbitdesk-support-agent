@@ -376,17 +376,28 @@ structurally by `RETRIEVAL_CONFIDENCE_FLOOR` instead.
 
 ## AI assistant use disclosure
 
-I used an AI coding assistant (Claude) as a pair programmer on this
-assignment. I drove the architecture and all the design trade-offs — rule-based
-triage rather than a model call, verification as deterministic Python, the
-bounded `revision_count` retry loop, and the split between the `hf` and `stub`
-backends. The assistant wrote code under my direction, and I reviewed, ran and
-corrected all of it myself. That included setting up the environment, running
-the full pipeline against the real local Hugging Face models, and tuning the
-generation prompt and verification thresholds against actual flan-t5-small
-output — which is where the citation-only-answer defect described under
-"Verification thresholds" was found and fixed. I understand the implementation
-and can explain or modify any part of it.
+I used an AI coding assistant (Claude) throughout this assignment, working
+across two stages: an initial design session where the assistant proposed
+the architecture from the brief, and Claude Code for implementation,
+real-model validation, and hardening.
+
+The core design decisions — rule-based triage instead of a model call,
+deterministic Python for verification, a bounded `revision_count` retry
+loop, and a real/stub backend split for testability — were proposed by the
+assistant; I reviewed the reasoning, understood the trade-offs, and directed
+the build from there.
+
+Running the pipeline against real local models (rather than accepting the
+stub-only version as finished) surfaced two defects that never showed up in
+synthetic testing: an ID-only citation response traced to the generation
+prompt and fixed, and a Q-004 source-misattribution hallucination that
+passes verification because the groundedness check measures lexical overlap,
+not source attribution. I made the call to fix the first — along with a
+related dead superseded-case check, rebuilt as a relative embedding-margin
+after measurement showed an absolute threshold couldn't separate the classes
+— and to document rather than fix the second, given the time budget. I
+reviewed, ran, and understand every part of this implementation and can
+explain or modify it directly.
 
 ## Required test cases
 
